@@ -1,6 +1,6 @@
 [package]
 name = "remote-pbcopy"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "pbcopy for remote sessions: copies stdin to your local clipboard via OSC 52, over ssh and inside tmux/screen"
 authors = ["Helmut K. C. Tessarek <tessarek@evermeet.cx>"]
