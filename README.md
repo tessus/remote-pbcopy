@@ -45,7 +45,21 @@ On Linux there is no native `pbcopy`, and OSC 52 is always used.
 
 ## Installation
 
+### crates.io
+
 ```sh
+cargo install remote-pbcopy
+```
+
+### Binary releases
+
+See the available binaries on the [releases](https://github.com/tessus/remote-pbcopy/releases/) page.
+
+### Build from source
+
+```sh
+git clone https://github.com/tessus/remote-pbcopy.git
+cd remote-pbcopy/
 cargo install --path .
 ```
 
