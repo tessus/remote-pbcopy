@@ -8,7 +8,7 @@ X11 forwarding, clipboard daemon or extra software on the remote machine.
 
 ```sh
 echo "hello, world" | pbcopy
-pbcopy somefile.txt
+pbcopy hello-world.txt
 ```
 
 ## How it works
@@ -83,7 +83,8 @@ export PATH="$HOME/.cargo/bin:$PATH"
 Usage: pbcopy [OPTION] [FILE]
 
 Options:
-  -h, --help   show this help
+  -h, --help      show this help
+  -V, --version   show the version
 ```
 
 - Without arguments, `pbcopy` reads from stdin.

@@ -78,7 +78,8 @@ using the OSC 52 escape sequence (works over ssh and inside tmux/screen).
 Example: echo \"hello, world\" | pbcopy
 
 Options:
-  -h, --help   show this help
+  -h, --help      show this help
+  -V, --version   show the version
 
 Native macOS pbcopy options such as -pboard are not supported here,
 because OSC 52 can only reach the terminal's general clipboard.
@@ -99,6 +100,10 @@ fn run() -> io::Result<()> {
         let arg = args[1].as_str();
         if arg == "-h" || arg == "--help" {
             print!("{USAGE}");
+            process::exit(0);
+        }
+        if arg == "-V" || arg == "--version" {
+            println!("pbcopy {}", env!("CARGO_PKG_VERSION"));
             process::exit(0);
         }
         if arg.starts_with('-') {

@@ -151,3 +151,16 @@ fn unknown_options_fail_with_short_error_on_stderr() {
         assert!(err.contains(flag) && err.contains("--help"));
     }
 }
+
+#[test]
+fn version_prints_name_and_version_and_exits_0() {
+    for flag in ["-V", "--version"] {
+        let out = cmd().arg(flag).output().unwrap();
+        assert_eq!(out.status.code(), Some(0));
+        assert_eq!(
+            out.stdout,
+            format!("pbcopy {}\n", env!("CARGO_PKG_VERSION")).as_bytes()
+        );
+        assert!(out.stderr.is_empty());
+    }
+}
