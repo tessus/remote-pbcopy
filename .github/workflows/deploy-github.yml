@@ -1,9 +1,10 @@
-name: Continuous Deployment
+name: Continuous Deployment - GitHub
 
 on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
 
 jobs:
   publish-github:
@@ -80,21 +81,3 @@ jobs:
           file_glob: true
           overwrite: true
           tag: ${{ github.ref }}
-  publish-crates:
-    name: Publish on crates.io
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v7
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-      - name: Authenticate with crates.io
-        id: auth
-        uses: rust-lang/crates-io-auth-action@v1
-      - name: Publish
-        run: cargo publish --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
